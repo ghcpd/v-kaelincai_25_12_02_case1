@@ -1,0 +1,29 @@
+{
+  "healthy_immediate": {
+    "state": "confirmed",
+    "attempts": 1,
+    "route": {
+      "path": ["A", "C", "D", "F", "B"],
+      "cost": 1.0
+    }
+  },
+  "pending_then_success": {
+    "state": "confirmed",
+    "attempts": 2
+  },
+  "transient_retry_with_backoff": {
+    "state": "confirmed",
+    "attempts": 3
+  },
+  "circuit_open_on_repeated_failures": {
+    "state": "compensated",
+    "attempts": 3
+  },
+  "negative_weight_routing": {
+    "state": "confirmed",
+    "route": {
+      "path": ["A", "C", "D", "F", "B"],
+      "cost": 1.0
+    }
+  }
+}

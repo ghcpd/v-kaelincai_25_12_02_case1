@@ -1,0 +1,62 @@
+[
+  {
+    "id": "healthy_immediate",
+    "description": "Immediate success path",
+    "provider_mode": "immediate",
+    "fail_times": 0,
+    "sleep_sec": 0.0,
+    "idempotency_key": "idem-healthy",
+    "slot_id": "slot-1",
+    "customer_name": "Alice",
+    "route_start": "A",
+    "route_end": "B"
+  },
+  {
+    "id": "pending_then_success",
+    "description": "First attempt pending, second succeeds",
+    "provider_mode": "pending_then_success",
+    "fail_times": 0,
+    "sleep_sec": 0.0,
+    "idempotency_key": "idem-pending",
+    "slot_id": "slot-2",
+    "customer_name": "Bob",
+    "route_start": "A",
+    "route_end": "B"
+  },
+  {
+    "id": "transient_retry_with_backoff",
+    "description": "Fail twice then success, ensure retry/backoff",
+    "provider_mode": "transient_fail_then_success",
+    "fail_times": 2,
+    "sleep_sec": 0.0,
+    "idempotency_key": "idem-retry",
+    "slot_id": "slot-3",
+    "customer_name": "Carol",
+    "route_start": "A",
+    "route_end": "B"
+  },
+  {
+    "id": "circuit_open_on_repeated_failures",
+    "description": "Permanent failures trigger circuit open",
+    "provider_mode": "permanent_fail",
+    "fail_times": 0,
+    "sleep_sec": 0.0,
+    "idempotency_key": "idem-circuit",
+    "slot_id": "slot-4",
+    "customer_name": "Dan",
+    "route_start": "A",
+    "route_end": "B"
+  },
+  {
+    "id": "negative_weight_routing",
+    "description": "Route with negative edge chooses Bellman-Ford",
+    "provider_mode": "immediate",
+    "fail_times": 0,
+    "sleep_sec": 0.0,
+    "idempotency_key": "idem-route",
+    "slot_id": "slot-5",
+    "customer_name": "Eve",
+    "route_start": "A",
+    "route_end": "B"
+  }
+]

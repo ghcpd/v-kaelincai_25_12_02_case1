@@ -1,0 +1,12 @@
+{
+    "post":  {
+                 "exit_code":  0,
+                 "duration_sec":  0.83596629999999994,
+                 "passed":  true
+             },
+    "legacy":  {
+                   "exit_code":  1,
+                   "duration_sec":  0.75697649999999994,
+                   "passed":  false
+               }
+}

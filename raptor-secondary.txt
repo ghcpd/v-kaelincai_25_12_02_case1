@@ -1,0 +1,604 @@
+CCJJLL630: Role & Scope
+Role: Senior architecture and delivery engineer.
+Mission: Analyze the legacy system and design a greenfield replacement (not an in-place refactor).
+Workspace: Create relevant project files under [raptor-secondary].
+
+Object & Inputs
+Object: [issue_project]
+Input assets (optional): Codebase, APIs/Schemas, logs, monitoring, test commands, run recordings, etc. [[links or summaries]]
+
+Activities (Analyze → Conclude)
+3.1 Clarification & Data Collection
+
+List missing data/assumptions.
+Draft a collection checklist: code, logs, traffic, DB snapshots.
+3.2 Background Reconstruction (Model Output)
+
+From visible assets, infer legacy business context, core flows, boundaries, dependencies.
+Highlight uncertainties.
+3.3 Current-State Scan & Root-Cause Analysis
+
+Identify issues by category: Functionality, Performance, Reliability, Security, Maintainability, Cost.
+Provide a table: Category | Symptom | Likely Root Cause | Evidence / Needed Evidence.
+For high-priority issues: give hypothesis chains and validation methods; if issues are known, provide fix paths with causal chains.
+3.4 New System Design (Greenfield Replacement)
+
+Target state: capability boundaries, service decomposition, unified state machine, idempotency/retry/timeout/circuit-breaker strategies, compensation (Saga/outbox).
+Architecture and data flow: prose plus ASCII diagrams; key interfaces/Schemas/validation (including field constraints).
+Migration and parallel run (if needed): read/write cutover, backfill, dual-write/shadow traffic, rollback paths.
+3.5 Testing & Acceptance (Dynamically Generated)
+
+Derive at least 5 repeatable integration tests from crash points/risks.
+Each test case: Target issue | Preconditions/Data | Steps | Expected outcome | Observability assertions (logs/metrics/events).
+Coverage: idempotency; retry with backoff; timeout propagation/circuit breaking; compensation/Saga/outbox; audit/reconciliation; healthy path. If a risk does not exist, state why.
+Acceptance criteria: Given-When-Then or quantified SLO/SLA.
+AI Output Requirements (Appointment Scenario Focus)
+Lifecycle mapping: init → in-progress → success/failure; mark crash points (uncaught exceptions, timeout propagation, missing idempotency).
+Root-cause evidence: stack/log snippets; state snapshots (request ID, calendar response, DB state).
+Improvements: idempotency keys; retry + backoff; circuit breaker/timeout; transactional outbox or Saga compensation; unified state machine.
+Integration tests: as per 3.5.
+Structured logging schema: unique appointment/request ID; sensitive fields masked.
+One-click test fixture: single command runs all scenarios; outputs pass/fail and key metrics (success rate, retry counts, idempotency assertions).
+Deliverable Structure
+src/ # v2 integration/adaptation runtime code
+mocks/ # /api/v2 mock (immediate/pending/delayed)
+data/ # test_data.json, expected_postchange.json
+tests/ # test_post_change.py, etc.
+logs/ # log_post.txt
+results/ # results_post.json + timing
+requirements.txt
+setup.sh
+run_tests.sh
+Shared/ # Repo root
+test_data.json # ≥5 canonical cases
+run_all.sh # run Project A/B, collect artifacts
+compare_report.md # correctness diff, p50/p95 latency, errors/retries, rollout guidance
+results/ # results_pre.json, results_post.json, aggregated_metrics.json
+README.md # how to run/interpret, limits, rollout strategy
+
+Output Formatting
+
+Use structured numbering, tables preferred, explicit reasoning.
+If information is missing, provide clarifications and assumptions first.
+Describe scripts/commands with purpose.
+Provide API/data examples in JSON with field constraints.
+
+
+GitHub Copilot: Created 7 todos
+
+Starting: *Inspect legacy project structure and behavior* (1/7)
+
+Read [](file:///c%3A/workspace/issue_project)
+
+Read [](file:///c%3A/workspace/issue_project/KNOWN_ISSUE.md)
+
+Read [](file:///c%3A/workspace/issue_project/README.md)
+
+Read [](file:///c%3A/workspace/issue_project/src/logistics/graph.py)
+
+Read [](file:///c%3A/workspace/issue_project/src/logistics/routing.py)
+
+Read [](file:///c%3A/workspace/issue_project/tests/test_routing_negative_weight.py)
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1; python -m pytest -q
+
+Completed: *Inspect legacy project structure and behavior* (1/7)
+
+Starting: *Clarifications and assumptions* (2/7)
+
+Completed: *Clarifications and assumptions* (2/7)
+
+Starting: *Current-state analysis* (3/7)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src)
+
+Created [](file:///c%3A/workspace/raptor-secondary/mocks)
+
+Created [](file:///c%3A/workspace/raptor-secondary/data)
+
+Created [](file:///c%3A/workspace/raptor-secondary/tests)
+
+Created [](file:///c%3A/workspace/raptor-secondary/logs)
+
+Created [](file:///c%3A/workspace/raptor-secondary/results)
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/__init__.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/routing.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/state_machine.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/circuit_breaker.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/outbox.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/logging_utils.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/src/service.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/mocks/api_v2_mock.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/data/test_data.json)
+
+Created [](file:///c%3A/workspace/raptor-secondary/data/expected_postchange.json)
+
+Created [](file:///c%3A/workspace/raptor-secondary/tests/test_post_change.py)
+
+Created [](file:///c%3A/workspace/raptor-secondary/logs/log_post.txt)
+
+Created [](file:///c%3A/workspace/raptor-secondary/results/results_post.json)
+
+Created [](file:///c%3A/workspace/raptor-secondary/requirements.txt)
+
+Created [](file:///c%3A/workspace/raptor-secondary/setup.sh)
+
+Created [](file:///c%3A/workspace/raptor-secondary/run_tests.sh)
+
+Read [](file:///c%3A/workspace/raptor-secondary/run_tests.sh)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/raptor-secondary/run_tests.ps1)
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared/results)
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared/run_all.sh)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared/run_all.ps1)
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared/test_data.json)
+
+Read [](file:///c%3A/workspace/raptor-secondary/data/test_data.json)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Created [](file:///c%3A/workspace/raptor-secondary/Shared/compare_report.md)
+
+Created [](file:///c%3A/workspace/raptor-secondary/README.md)
+
+Completed: *Current-state analysis* (3/7)
+
+Completed: *Design greenfield architecture* (4/7)
+
+Ran terminal command: Set-Location "c:\workspace\raptor-secondary"; python -m venv .venv; .\.venv\Scripts\Activate.ps1; python -m pip install -r requirements.txt; python -m pytest -q
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1; python -m pytest -q
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1; python -m pytest -q
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1; python -m pytest -q
+
+Ran terminal command: Set-Location "c:\workspace\raptor-secondary"; python - <<'PY'
+from pathlib import Path
+p = Path('logs/log_post.txt')
+print('exists', p.exists(), 'size', p.stat().st_size)
+print(p.read_bytes()[:200])
+PY
+
+Ran terminal command: python -c "from pathlib import Path; p=Path('logs/log_post.txt'); print('exists', p.exists(), 'size', p.stat().st_size if p.exists() else 'n/a'); print(p.read_bytes()[:200] if p.exists() else b'')"
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: .\.venv\Scripts\Activate.ps1; python -m pytest -q
+
+Completed: *Scaffold new project in raptor-secondary* (5/7)
+
+Ran terminal command: Set-Location "c:\workspace\raptor-secondary\Shared"; ./run_all.ps1
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: ./run_all.ps1
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: Set-Location "c:\workspace\raptor-secondary\Shared"; ./run_all.ps1
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Ran terminal command: Set-Location "c:\workspace\raptor-secondary\Shared"; ./run_all.ps1
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/aggregated_metrics.json)
+
+Completed: *Run tests and finalize deliverables* (7/7)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/compare_report.md)
+
+Using "Apply Patch"
+
+
+```
+
+```
+
+
+Read [](file:///c%3A/workspace/raptor-secondary/results/results_post.json)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/log_post.txt)
+
+## ✅ Overview
+
+- Built a greenfield appointment-routing service in raptor-secondary with routing, resilience, lifecycle, logging, mocks, data, tests, and run scripts.
+- Captured legacy failures and produced a compare report with metrics, architecture, migration, and test plan.
+
+---
+
+## 📁 Files & Structure (key)
+
+| Path | Purpose |
+|------|---------|
+| src | Core: routing.py, `service.py`, `state_machine.py`, `circuit_breaker.py`, `outbox.py`, `logging_utils.py` |
+| api_v2_mock.py | Mock provider (immediate/pending/fail/timeout) |
+| data | test_data.json, `expected_postchange.json` |
+| test_post_change.py | Integration tests (idempotency, retries, CB, compensation, routing) |
+| log_post.txt | JSON-lines structured logs |
+| results_post.json | Test results (post-change) |
+| run_tests.ps1 / `.sh` | One-click post-change test runner |
+| run_all.ps1 / `.sh` | Runs legacy + post-change, aggregates metrics |
+| compare_report.md | Clarifications, current-state scan, target design, tests, metrics |
+
+---
+
+## 🧩 Clarifications & Assumptions
+
+- Domain: map legacy routing to appointment scheduling with routing support.
+- Traffic: 10–100 rps, bursty; idempotency window 24h.
+- Latency SLO: p50 ≤ 200 ms, p95 ≤ 1 s.
+- Storage/Eventing: transactional DB + outbox/bus (stubbed in-code).
+- Negative weights: incentives/time savings; negative cycles invalid.
+- PII: mask `customer_name`, `email`, `phone` in logs.
+
+Collection checklist: code/tests, structured logs, traffic samples, DB snapshots, metrics (latency, retries, CB opens), run recordings.
+
+---
+
+## 🔍 Current-State Scan (Legacy issue_project)
+
+| Category | Symptom | Likely Root Cause | Evidence |
+|---|---|---|---|
+| Functionality | Returns `A→B` cost 5 vs optimal 1 | Dijkstra on negative edge; premature visited marking | test_routing_negative_weight.py fails |
+| Reliability | No idempotency/retries | Stateless function | Code inspection |
+| Security | No structured logs | No logger | Code |
+| Maintainability | Single function, no lifecycle | N/A | Code |
+| Cost | Suboptimal routing | Wrong algo | Failing tests |
+
+Failure snippet (legacy pytest):
+> `Failed: DID NOT RAISE ValueError` (negative edge)  
+> `AssertionError: ['A','B'] != ['A','C','D','F','B']`
+
+---
+
+## 🏗️ Target Architecture (Greenfield)
+
+### Boundaries
+- **Routing Engine**: Auto-selects Dijkstra/Bellman-Ford; rejects negative cycles.
+- **Booking Service**: Idempotent; retries w/ backoff; timeouts; circuit breaker; compensation via outbox.
+- **Outbox Dispatcher**: Emits `appointment.confirmed/compensated`.
+- **Audit/Logging**: JSON structured logs; request/appointment IDs; masked PII.
+
+### Lifecycle
+`init → in_progress → confirmed | failed → compensating → compensated`  
+Crash points: provider timeout, circuit open, negative-cycle detection.
+
+### ASCII Diagram
+```
+Client
+  |
+[API Gateway] --idempotency--> [Booking Service]
+                             |--(routing)--->[Routing Engine]
+                             |--(call)------>[Provider Adapter]
+                             |                ^
+                             |         [Circuit Breaker]
+                             |--(events)---->[Outbox]-->[Event Bus]
+```
+
+### Reliability Patterns
+- Idempotency key cache.
+- Exponential backoff (base 50 ms), max 3 attempts.
+- Timeout via threaded join; propagate `TimeoutError`.
+- Circuit breaker (threshold 2–3, recovery 5s).
+- Compensation via `compensate()`; outbox events.
+- Saga/outbox stub (extend to DB in prod).
+
+### Interfaces
+
+**Request**
+```json
+{
+  "customer_name": "string",
+  "slot_id": "string",
+  "route_start": "string?",
+  "route_end": "string?",
+  "metadata": {}
+}
+```
+
+**Response**
+```json
+{
+  "request_id": "req-<epoch_ms>",
+  "appointment_id": "appt-<n>",
+  "state": "confirmed|failed|compensated",
+  "route": {"path": ["A","C","D","F","B"], "cost": 1.0},
+  "attempts": 1
+}
+```
+
+---
+
+## 🔧 Structured Logging Schema
+
+JSON lines in log_post.txt:
+```json
+{
+  "event": "booking_confirmed|booking_attempt_failed|idempotency_hit",
+  "request_id": "req-...",
+  "appointment_id": "appt-...",
+  "attempt": 1,
+  "error": "TimeoutError?",
+  "...": "sensitive fields masked"
+}
+```
+
+---
+
+## 🧪 Integration Tests (in `tests/test_post_change.py`)
+
+| # | Focus | Steps | Expected | Observability |
+|---|---|---|---|---|
+| 1 | Healthy path | Immediate provider | `state=confirmed`, attempts=1 | `booking_confirmed` log, outbox |
+| 2 | Idempotency | Same key twice | Same response, 1 provider call | `idempotency_hit` log |
+| 3 | Retry/backoff | Fail twice then succeed | attempts=3, elapsed≥20 ms | `booking_attempt_failed` logs |
+| 4 | Circuit breaker/comp | Permanent fail (threshold=2) | `compensated` or `failed` | CB state, compensation event |
+| 5 | Routing | Negative edge graph | Bellman-Ford path cost=1 | Route in response |
+| 6 | Compensation | Exhaust retries | `appointment.compensated` in outbox | Outbox |
+| 7 | Audit | Post-run | Logs/outbox reconcile | Counts match |
+
+Acceptance (G/W/T): as above; SLO: p50 ≤ 200 ms, p95 ≤ 1 s.
+
+---
+
+## 📊 Results (2025-12-02)
+
+| Suite | Exit Code | Passed | Duration (s) |
+|---|---|---|---|
+| Legacy (issue_project) | 1 | ❌ | 0.633 |
+| Post-change (raptor-secondary) | 0 | ✅ | 0.803 |
+
+Artifacts:
+- `Shared/results/results_pre.json`: `{"passed": false, "exit_code": 1, "duration_sec": 0.63299}`
+- results_post.json: `{"passed": true, "exit_code": 0, "duration_sec": 0.80318}`
+- aggregated_metrics.json: combined summary
+- log_post.txt: sample confirmed booking log
+
+Commands executed:
+- Legacy: `python -m pytest -q` (fails 2 tests as expected)
+- Post-change: `python -m pytest -q` (7 passed)
+- Aggregated: `Shared/run_all.ps1`
+
+---
+
+## 🚀 Try It
+
+```powershell
+# Post-change only
+cd raptor-secondary
+.\run_tests.ps1
+
+# Legacy + Post-change + metrics
+cd raptor-secondary\Shared
+.\run_all.ps1
+```
+
+---
+
+## 🧭 Migration & Rollout
+
+- Shadow read → dual-write → canary → full cutover.
+- Backfill idempotency cache/outbox from legacy.
+- Rollback: disable dual-write; idempotency prevents dupes.
+- Monitor retries, CB opens, outbox lag, p50/p95 latency.
+
+---
+
+## 📌 Completion Summary
+
+- Analyzed legacy failure (negative-edge Dijkstra) with evidence.
+- Designed and built a greenfield resilient appointment service with routing, lifecycle, idempotency, retries, CB, compensation, outbox, and structured logging.
+- Scaffolded full project, mocks, data, tests, scripts, and compare report.
+- Verified via automated tests (legacy fail expected; post-change pass).
+
+Made changes.
+
+CCJJLL630: Please execute a full validation of the completed project.
+Your tasks include:
+Run the entire project using the provided environment setup and execution scripts.
+Verify that the system launches successfully without errors.
+Execute all automated test cases and ensure they all pass.
+Capture the outputs, logs, and any error traces if failures occur.
+Confirm that the project meets the expected functionality and behaves consistently under all provided test scenarios.
+Summarize the runtime results and explicitly state whether all test cases passed.
+
+GitHub Copilot: Created 4 todos
+
+Starting: *Read current results_post.json* (1/4)
+
+Read [](file:///c%3A/workspace/raptor-secondary/results/results_post.json)
+
+Completed: *Read current results_post.json* (1/4)
+
+Starting: *Run full validation scripts* (2/4)
+
+Ran terminal command: ./run_all.ps1
+
+Starting: *Collect outputs and logs* (3/4)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/results_pre.json)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/results_post.json)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/aggregated_metrics.json)
+
+Read [](file:///c%3A/workspace/raptor-secondary/Shared/results/log_post.txt)
+
+Completed: *Collect outputs and logs* (3/4)
+
+Starting: *Summarize validation* (4/4)
+
+Completed: *Summarize validation* (4/4)
+
+## ✅ Validation Summary
+
+- **Environment:** Windows PowerShell, `Shared/run_all.ps1`
+- **Scope:** Legacy issue_project + Greenfield raptor-secondary
+- **Result:** Post-change suite **PASSED** (7/7). Legacy suite **FAILED** (2/2) as expected (documented negative-weight bug).
+
+### 🧪 Test Outcomes
+
+| Suite | Exit Code | Passed | Duration (s) |
+| --- | --- | --- | --- |
+| Legacy (issue_project) | 1 | ❌ | 0.591 |
+| Post-change (raptor-secondary) | 0 | ✅ | 0.878 |
+
+**Commands run**
+```powershell
+# From c:\workspace\raptor-secondary\Shared
+.\run_all.ps1
+```
+
+### 📄 Artifacts
+
+- results_pre.json  
+  ```json
+  {"exit_code":1,"duration_sec":0.5913104,"passed":false}
+  ```
+- results_post.json  
+  ```json
+  {"exit_code":0,"duration_sec":0.87797209999999992,"passed":true}
+  ```
+- aggregated_metrics.json  
+  ```json
+  {"post":{"exit_code":0,"duration_sec":0.87797209999999992,"passed":true},"legacy":{"exit_code":1,"duration_sec":0.5913104,"passed":false}}
+  ```
+- log_post.txt (structured log excerpt)  
+  ```json
+  {"event": "booking_confirmed", "request_id": "req-1764644671865", "appointment_id": "appt-1", "attempt": 1}
+  ```
+
+### 🔍 Legacy Failures (Expected)
+
+- `test_dijkstra_rejects_negative_weights` — Dijkstra not rejecting negative edges.
+- `test_dijkstra_finds_optimal_path_despite_negative_edge` — Returns `['A','B']` instead of optimal path.
+
+These align with KNOWN_ISSUE.md and are not regressions.
+
+### 📌 Conclusion
+
+- **Post-change system** launches and executes all provided test scenarios successfully; all **7 tests passed**.
+- **Legacy suite** continues to fail at 2 known points (negative-edge handling), consistent with documented behavior.
+- No unexpected errors observed; logs emitted structured JSON with request IDs.
+
+If you need reruns or additional scenarios, I can execute them and attach the artifacts.
