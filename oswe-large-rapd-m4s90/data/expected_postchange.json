@@ -1,0 +1,8 @@
+{
+  "happy_path_immediate": {"status": "confirmed"},
+  "idempotent_replay": {"status": "confirmed"},
+  "retry_then_success": {"status": "confirmed", "retries": 1},
+  "circuit_breaker": {"status": "failed", "reason": "circuit_open|permanent"},
+  "compensation": {"status": "failed", "compensated": true},
+  "audit_reconciliation": {"status": "confirmed", "audit_ok": true}
+}

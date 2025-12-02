@@ -1,0 +1,55 @@
+{"event": "appointment.created", "appointment_id": "appt-1", "request_id": "req-appt-1"}
+{"event": "appointment.created", "appointment_id": "appt-2", "request_id": "req-appt-2"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-2", "external_id": "ext-immediate", "version": 2, "idempotency_key": "idem-2"}
+{"event": "appointment.created", "appointment_id": "appt-3", "request_id": "req-appt-3"}
+{"event": "appointment.created", "appointment_id": "appt-4", "request_id": "req-appt-4"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-4", "external_id": "ext-appt-4", "version": 2, "idempotency_key": "idem-4"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-4", "external_id": "ext-appt-4", "version": 2, "idempotency_key": "idem-4"}
+{"event": "appointment.created", "appointment_id": "appt-5", "request_id": "req-appt-5"}
+{"event": "appointment.created", "appointment_id": "appt-6", "request_id": "req-appt-6"}
+{"event": "appointment.created", "appointment_id": "appt-1", "request_id": "req-appt-1"}
+{"event": "appointment.created", "appointment_id": "appt-2", "request_id": "req-appt-2"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-2", "external_id": "ext-immediate", "version": 2, "idempotency_key": "idem-2"}
+{"event": "appointment.created", "appointment_id": "appt-3", "request_id": "req-appt-3"}
+{"event": "appointment.created", "appointment_id": "appt-4", "request_id": "req-appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-4-2", "request_id": "req-appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-4-3", "request_id": "req-appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-5", "request_id": "req-appt-5"}
+{"event": "compensation.triggered", "appointment_id": "appt-5"}
+{"event": "appointment.created", "appointment_id": "appt-6", "request_id": "req-appt-6"}
+{"event": "appointment.created", "appointment_id": "appt-1", "request_id": "req-appt-1"}
+{"event": "appointment.created", "appointment_id": "appt-2", "request_id": "req-appt-2"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-2", "external_id": "ext-immediate", "version": 2, "idempotency_key": "idem-2"}
+{"event": "appointment.created", "appointment_id": "appt-3", "request_id": "req-appt-3"}
+{"event": "appointment.created", "appointment_id": "appt-4", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-4-2", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4-2"}
+{"event": "circuit.open", "status": "failed", "reason": "circuit_open", "idempotency_key": "idem-4-3"}
+{"event": "appointment.created", "appointment_id": "appt-5", "request_id": "req-appt-5"}
+{"event": "compensation.triggered", "appointment_id": "appt-5"}
+{"event": "appointment.created", "appointment_id": "appt-6", "request_id": "req-appt-6"}
+{"event": "appointment.created", "appointment_id": "appt-1", "request_id": "req-appt-1"}
+{"event": "appointment.created", "appointment_id": "appt-2", "request_id": "req-appt-2"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-2", "external_id": "ext-immediate", "version": 2, "idempotency_key": "idem-2"}
+{"event": "appointment.created", "appointment_id": "appt-3", "request_id": "req-appt-3"}
+{"event": "appointment.created", "appointment_id": "appt-4", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-4-2", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4-2"}
+{"event": "circuit.open", "status": "failed", "reason": "circuit_open", "idempotency_key": "idem-4-3"}
+{"event": "appointment.created", "appointment_id": "appt-5", "request_id": "req-appt-5"}
+{"event": "compensation.triggered", "appointment_id": "appt-5"}
+{"event": "appointment.created", "appointment_id": "appt-6", "request_id": "req-appt-6"}
+{"event": "appointment.created", "appointment_id": "appt-1", "request_id": "req-appt-1"}
+{"event": "appointment.created", "appointment_id": "appt-2", "request_id": "req-appt-2"}
+{"event": "idempotency.hit", "status": "confirmed", "appointment_id": "appt-2", "external_id": "ext-immediate", "version": 2, "idempotency_key": "idem-2"}
+{"event": "appointment.created", "appointment_id": "appt-3", "request_id": "req-appt-3"}
+{"event": "appointment.created", "appointment_id": "appt-4", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4"}
+{"event": "appointment.created", "appointment_id": "appt-4-2", "request_id": "req-appt-4"}
+{"event": "compensation.triggered", "appointment_id": "appt-4-2"}
+{"event": "circuit.open", "status": "failed", "reason": "circuit_open", "idempotency_key": "idem-4-3"}
+{"event": "appointment.created", "appointment_id": "appt-5", "request_id": "req-appt-5"}
+{"event": "compensation.triggered", "appointment_id": "appt-5"}
+{"event": "appointment.created", "appointment_id": "appt-6", "request_id": "req-appt-6"}
