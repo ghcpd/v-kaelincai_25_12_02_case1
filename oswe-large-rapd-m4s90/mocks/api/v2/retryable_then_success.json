@@ -1,0 +1,1 @@
+[{"status": "error", "retryable": true, "reason": "transient"}, {"status": "confirmed", "external_id": "ext-retry"}]

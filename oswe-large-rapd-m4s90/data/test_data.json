@@ -1,0 +1,48 @@
+[
+  {
+    "name": "happy_path_immediate",
+    "scenario": "immediate",
+    "idempotency_key": "idem-1",
+    "appointment_id": "appt-1",
+    "expected_status": "confirmed"
+  },
+  {
+    "name": "idempotent_replay",
+    "scenario": "immediate",
+    "idempotency_key": "idem-2",
+    "appointment_id": "appt-2",
+    "repeat": 2,
+    "expected_status": "confirmed"
+  },
+  {
+    "name": "retry_then_success",
+    "scenario": "retryable_then_success",
+    "idempotency_key": "idem-3",
+    "appointment_id": "appt-3",
+    "expected_status": "confirmed",
+    "retries": 1
+  },
+  {
+    "name": "circuit_breaker",
+    "scenario": "permanent_failure",
+    "idempotency_key": "idem-4",
+    "appointment_id": "appt-4",
+    "expected_status": "failed",
+    "circuit_threshold": 2
+  },
+  {
+    "name": "compensation",
+    "scenario": "permanent_failure",
+    "idempotency_key": "idem-5",
+    "appointment_id": "appt-5",
+    "expected_status": "failed",
+    "compensate": true
+  },
+  {
+    "name": "audit_reconciliation",
+    "scenario": "immediate",
+    "idempotency_key": "idem-6",
+    "appointment_id": "appt-6",
+    "expected_status": "confirmed"
+  }
+]
