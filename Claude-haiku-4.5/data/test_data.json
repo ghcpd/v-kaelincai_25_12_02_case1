@@ -1,0 +1,176 @@
+{
+  "test_cases": [
+    {
+      "id": "TC_001",
+      "name": "Negative Weight Graph - Auto Algorithm",
+      "description": "Should detect negative weights and use Bellman-Ford for optimal path",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 5},
+        {"source": "A", "target": "C", "weight": 2},
+        {"source": "C", "target": "D", "weight": 1},
+        {"source": "D", "target": "F", "weight": -3},
+        {"source": "F", "target": "B", "weight": 1},
+        {"source": "A", "target": "E", "weight": 1},
+        {"source": "E", "target": "B", "weight": 6}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "auto",
+      "timeout_ms": 5000,
+      "expected_path": ["A", "C", "D", "F", "B"],
+      "expected_cost": 1.0,
+      "expected_status": 200,
+      "expected_algorithm": "bellman-ford"
+    },
+    {
+      "id": "TC_002",
+      "name": "Non-Negative Graph - Dijkstra",
+      "description": "Should accept Dijkstra for non-negative graph and return optimal path",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 10},
+        {"source": "A", "target": "C", "weight": 2},
+        {"source": "C", "target": "D", "weight": 1},
+        {"source": "D", "target": "B", "weight": 2},
+        {"source": "A", "target": "E", "weight": 1},
+        {"source": "E", "target": "B", "weight": 6}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "dijkstra",
+      "timeout_ms": 5000,
+      "expected_path": ["A", "C", "D", "B"],
+      "expected_cost": 5.0,
+      "expected_status": 200,
+      "expected_algorithm": "dijkstra"
+    },
+    {
+      "id": "TC_003",
+      "name": "Negative Weight with Dijkstra - Rejection",
+      "description": "Should reject Dijkstra when negative weights present",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 5},
+        {"source": "B", "target": "C", "weight": -2}
+      ],
+      "start": "A",
+      "goal": "C",
+      "algorithm": "dijkstra",
+      "timeout_ms": 5000,
+      "expected_status": 400,
+      "expected_error": "algorithm_error"
+    },
+    {
+      "id": "TC_004",
+      "name": "Disconnected Graph - No Path",
+      "description": "Should return error when no path exists between nodes",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 5},
+        {"source": "C", "target": "D", "weight": 2}
+      ],
+      "start": "A",
+      "goal": "D",
+      "algorithm": "auto",
+      "timeout_ms": 5000,
+      "expected_status": 400,
+      "expected_error": "no_path_found"
+    },
+    {
+      "id": "TC_005",
+      "name": "Direct Edge",
+      "description": "Simple direct edge without intermediate nodes",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 42}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "auto",
+      "timeout_ms": 5000,
+      "expected_path": ["A", "B"],
+      "expected_cost": 42.0,
+      "expected_status": 200
+    },
+    {
+      "id": "TC_006",
+      "name": "Large Non-Negative Graph",
+      "description": "Medium-sized acyclic graph (DAG) with positive weights",
+      "edges": [
+        {"source": "1", "target": "2", "weight": 10},
+        {"source": "1", "target": "3", "weight": 5},
+        {"source": "2", "target": "4", "weight": 3},
+        {"source": "3", "target": "4", "weight": 2},
+        {"source": "3", "target": "5", "weight": 1},
+        {"source": "4", "target": "5", "weight": 8},
+        {"source": "2", "target": "6", "weight": 15},
+        {"source": "5", "target": "6", "weight": 2}
+      ],
+      "start": "1",
+      "goal": "6",
+      "algorithm": "auto",
+      "timeout_ms": 5000,
+      "expected_path": ["1", "3", "5", "6"],
+      "expected_cost": 8.0,
+      "expected_status": 200
+    },
+    {
+      "id": "TC_007",
+      "name": "Negative Cycle Detection",
+      "description": "Should detect and reject negative cycle",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 1},
+        {"source": "B", "target": "C", "weight": 1},
+        {"source": "C", "target": "A", "weight": -5}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "bellman-ford",
+      "timeout_ms": 5000,
+      "expected_status": 400,
+      "expected_error": "negative_cycle"
+    },
+    {
+      "id": "TC_008",
+      "name": "Same Source and Goal",
+      "description": "Should reject request with identical source and goal",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 5}
+      ],
+      "start": "A",
+      "goal": "A",
+      "algorithm": "auto",
+      "timeout_ms": 5000,
+      "expected_status": 400,
+      "expected_error": "validation_failed"
+    },
+    {
+      "id": "TC_009",
+      "name": "Out of Range Timeout",
+      "description": "Should reject timeout outside allowed range (100-30000ms)",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 5}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "auto",
+      "timeout_ms": 50,
+      "expected_status": 400,
+      "expected_error": "validation_failed"
+    },
+    {
+      "id": "TC_010",
+      "name": "Bellman-Ford on Non-Negative Graph",
+      "description": "Bellman-Ford should work correctly on graphs without negative weights",
+      "edges": [
+        {"source": "A", "target": "B", "weight": 7},
+        {"source": "A", "target": "C", "weight": 2},
+        {"source": "C", "target": "D", "weight": 3},
+        {"source": "D", "target": "B", "weight": 1}
+      ],
+      "start": "A",
+      "goal": "B",
+      "algorithm": "bellman-ford",
+      "timeout_ms": 5000,
+      "expected_path": ["A", "C", "D", "B"],
+      "expected_cost": 6.0,
+      "expected_status": 200
+    }
+  ]
+}
