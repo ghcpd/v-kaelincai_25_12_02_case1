@@ -1,0 +1,122 @@
+{
+  "test_cases": [
+    {
+      "id": "case-1-simple-positive",
+      "name": "Simple graph with positive weights",
+      "description": "Basic shortest path with all positive edge weights",
+      "graph_id": "test-graph-simple",
+      "source": "A",
+      "destination": "B",
+      "expected_path": ["A", "C", "B"],
+      "expected_cost": 3.0,
+      "expected_algorithm": "dijkstra",
+      "graph": {
+        "edges": [
+          {"source": "A", "target": "B", "weight": 5},
+          {"source": "A", "target": "C", "weight": 2},
+          {"source": "C", "target": "B", "weight": 1}
+        ]
+      }
+    },
+    {
+      "id": "case-2-negative-weight-valid",
+      "name": "Graph with negative edge (no cycle)",
+      "description": "Shortest path with negative edge weights but no negative cycle",
+      "graph_id": "test-graph-negative-weight",
+      "source": "A",
+      "destination": "B",
+      "expected_path": ["A", "C", "D", "F", "B"],
+      "expected_cost": 1.0,
+      "expected_algorithm": "bellman-ford",
+      "graph": {
+        "edges": [
+          {"source": "A", "target": "B", "weight": 5},
+          {"source": "A", "target": "C", "weight": 2},
+          {"source": "C", "target": "D", "weight": 1},
+          {"source": "D", "target": "F", "weight": -3},
+          {"source": "F", "target": "B", "weight": 1},
+          {"source": "A", "target": "E", "weight": 1},
+          {"source": "E", "target": "B", "weight": 6}
+        ]
+      }
+    },
+    {
+      "id": "case-3-negative-cycle",
+      "name": "Graph with negative cycle",
+      "description": "Graph containing a negative cycle (should be detected and rejected)",
+      "graph_id": "test-graph-negative-cycle",
+      "source": "A",
+      "destination": "B",
+      "expected_error": "NEGATIVE_CYCLE_DETECTED",
+      "expected_cycle_nodes": ["A", "B", "C"],
+      "expected_cycle_cost": -2.0,
+      "graph": {
+        "edges": [
+          {"source": "A", "target": "B", "weight": 1},
+          {"source": "B", "target": "C", "weight": -2},
+          {"source": "C", "target": "A", "weight": -1}
+        ]
+      }
+    },
+    {
+      "id": "case-4-no-path",
+      "name": "Disconnected graph (no path)",
+      "description": "Source and destination are not connected",
+      "graph_id": "test-graph-disconnected",
+      "source": "A",
+      "destination": "D",
+      "expected_error": "NO_PATH_FOUND",
+      "graph": {
+        "edges": [
+          {"source": "A", "target": "B", "weight": 1},
+          {"source": "B", "target": "C", "weight": 1},
+          {"source": "D", "target": "E", "weight": 1}
+        ]
+      }
+    },
+    {
+      "id": "case-5-dense-graph",
+      "name": "Dense graph for timeout testing",
+      "description": "Large dense graph to test timeout handling (simulated)",
+      "graph_id": "test-graph-dense",
+      "source": "node-0",
+      "destination": "node-99",
+      "expected_timeout": true,
+      "note": "This test uses a smaller graph but simulates timeout for testing",
+      "graph": {
+        "nodes": 100,
+        "edges_pattern": "dense",
+        "description": "Generated 100 nodes with dense connectivity"
+      }
+    },
+    {
+      "id": "case-6-idempotency",
+      "name": "Idempotency test",
+      "description": "Same request sent multiple times should return cached result",
+      "graph_id": "test-graph-simple",
+      "source": "A",
+      "destination": "B",
+      "idempotency_key": "idem-test-001",
+      "expected_path": ["A", "C", "B"],
+      "expected_cost": 3.0,
+      "expected_cache_hit_on_retry": true
+    },
+    {
+      "id": "case-7-circuit-breaker",
+      "name": "Circuit breaker test",
+      "description": "Repeated failures should open circuit breaker",
+      "graph_id": "test-graph-unavailable",
+      "source": "A",
+      "destination": "B",
+      "expected_error": "CIRCUIT_BREAKER_OPEN",
+      "failure_threshold": 5,
+      "note": "Simulated by missing graph file"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "created_at": "2025-12-02T00:00:00Z",
+    "description": "Canonical test cases for routing service v2",
+    "total_cases": 7
+  }
+}

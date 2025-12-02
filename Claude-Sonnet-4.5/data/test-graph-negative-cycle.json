@@ -1,0 +1,14 @@
+{
+  "graph_id": "test-graph-negative-cycle",
+  "metadata": {
+    "version": "1.0",
+    "created_at": "2025-12-02T00:00:00Z",
+    "description": "Test graph with negative cycle (A→B→C→A = -2)",
+    "weight_unit": "cost_usd"
+  },
+  "edges": [
+    {"source": "A", "target": "B", "weight": 1},
+    {"source": "B", "target": "C", "weight": -2},
+    {"source": "C", "target": "A", "weight": -1}
+  ]
+}
