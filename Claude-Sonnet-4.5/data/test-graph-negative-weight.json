@@ -1,0 +1,18 @@
+{
+  "graph_id": "test-graph-negative-weight",
+  "metadata": {
+    "version": "1.0",
+    "created_at": "2025-12-02T00:00:00Z",
+    "description": "Test graph with negative edge weights (no cycle)",
+    "weight_unit": "cost_usd"
+  },
+  "edges": [
+    {"source": "A", "target": "B", "weight": 5},
+    {"source": "A", "target": "C", "weight": 2},
+    {"source": "C", "target": "D", "weight": 1},
+    {"source": "D", "target": "F", "weight": -3},
+    {"source": "F", "target": "B", "weight": 1},
+    {"source": "A", "target": "E", "weight": 1},
+    {"source": "E", "target": "B", "weight": 6}
+  ]
+}
