@@ -1,0 +1,7 @@
+{
+  "project": "issue_project",
+  "total_tests": 2,
+  "passed": 0,
+  "failed": 2,
+  "notes": "Dijkstra implementation returns incorrect path on negative weights and does not reject negative edges."
+}

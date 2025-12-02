@@ -1,0 +1,47 @@
+[
+  {
+    "case": "happy",
+    "request_id": "r1",
+    "initial_status": "confirmed",
+    "final_status": "confirmed",
+    "attempts": 0,
+    "idempotent_ok": true,
+    "duration_seconds": 0.00010204315185546875
+  },
+  {
+    "case": "retry_once",
+    "request_id": "r2",
+    "initial_status": "confirmed",
+    "final_status": "confirmed",
+    "attempts": 1,
+    "idempotent_ok": true,
+    "duration_seconds": 0.01316690444946289
+  },
+  {
+    "case": "idempotent",
+    "request_id": "r3",
+    "initial_status": "confirmed",
+    "final_status": "confirmed",
+    "attempts": 0,
+    "idempotent_ok": true,
+    "duration_seconds": 3.933906555175781e-05
+  },
+  {
+    "case": "permanent_fail",
+    "request_id": "r4",
+    "initial_status": "failed",
+    "final_status": "failed",
+    "attempts": 20,
+    "idempotent_ok": true,
+    "duration_seconds": 0.044507741928100586
+  },
+  {
+    "case": "timeout_then_reconcile",
+    "request_id": "r5",
+    "initial_status": "failed",
+    "final_status": "failed",
+    "attempts": 20,
+    "idempotent_ok": true,
+    "duration_seconds": 4.27510142326355
+  }
+]

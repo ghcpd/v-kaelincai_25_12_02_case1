@@ -1,0 +1,7 @@
+[
+  {"case": "happy", "request_id": "r1", "user_id": "u1", "slot": "2025-12-10T09:00:00Z", "calendar_mode": "succeed"},
+  {"case": "retry_once", "request_id": "r2", "user_id": "u2", "slot": "2025-12-10T10:00:00Z", "calendar_mode": "fail_n_then_succeed", "fail_times": 1},
+  {"case": "idempotent", "request_id": "r3", "user_id": "u3", "slot": "2025-12-10T11:00:00Z", "calendar_mode": "succeed"},
+  {"case": "permanent_fail", "request_id": "r4", "user_id": "u4", "slot": "2025-12-10T12:00:00Z", "calendar_mode": "fail_always"},
+  {"case": "timeout_then_reconcile", "request_id": "r5", "user_id": "u5", "slot": "2025-12-10T13:00:00Z", "calendar_mode": "timeout", "timeout_seconds": 0.2}
+]
